@@ -1,0 +1,462 @@
+;*******************************************************Add Menu***************************************************************************
+
+/*                                                      Add ToolTip                       */
+
+
+
+[#Field: Default]
+		
+Add		: Tooltip	: $$DescName
+
+
+[#Menu : Gateway of Tally]
+	
+Add	: Key Item	: After		: @@locIndentUtilities	: @@ERPIntegration : E : Menu	: ERPIntegration
+
+[System : Formula]
+	
+ERPIntegration	: "ERPIntegration"
+
+JsonTag			: @@JsonTag
+
+
+;*********************************************************Key*************************************************************************************
+
+[Menu : ERPIntegration]
+	
+Title	: $$LocaleString:"Downlode Json"
+
+Indent	: @@JsonTag
+
+Key Item	: "Read JsonTag"		: R : Call	: ERP
+
+;***************************************************************************************************************************************************
+
+
+[System	: Formulae]
+	
+Json	: $$LocaleString:"D:\Json Tag\Recepit Json.json"
+
+[Collection : ReadRecipit]
+	
+Data Source	: File JSON	: @@Json
+
+[Collection : ReadRecipit1]
+	
+JSON Object	: RecipitJson
+
+Client Only	: Yes
+
+[Object	: RecipitJson]
+	
+Collection	: VOUCHER	: VOUCHER
+
+[#Object :VOUCHER]
+	
+Storage	: DATE							: String
+
+Storage	: VCHSTATUSDATE					: String
+
+Storage	: GUID							: String
+
+Collection	: GSTREGISTRATION	: GSTREGISTRATION
+
+[Object :GSTREGISTRATION]
+	
+Storage		: _TAXTYPE					: String
+
+Storage		: _TAXREGISTRATION			: String
+
+Storage		: __text					: String
+
+Storage		: CMPGSTIN					: String	
+
+Storage		: VOUCHERTYPENAME			: String	
+
+Storage		: PARTYLEDGERNAME			: String	
+
+Storage		: VOUCHERNUMBER				: String	
+
+Storage		: CMPGSTREGISTRATIONTYPE	: String
+
+Storage		: CMPGSTSTATE				: String
+
+Storage		: NUMBERINGSTYLE			: String
+
+Storage		: CSTFORMISSUETYPE			: String
+
+Storage		: CSTFORMRECVTYPE			: String
+
+Storage		: FBTPAYMENTTYPE			: String
+
+Storage		: PERSISTEDVIEW				: String
+
+Storage		: VCHSTATUSTAXADJUSTMENT	: String
+
+Storage		: VCHSTATUSVOUCHERTYPE		: String
+
+Storage		: VCHSTATUSTAXUNIT			: String
+
+Storage		: VCHGSTCLASS				: String
+
+Storage		: DIFFACTUALQTY				: String
+
+Storage		: ISMSTFROMSYNC				: String
+
+Storage		: ISDELETED					: String
+
+Storage		: ISSECURITYONWHENENTERED	: String
+
+Storage		: ASORIGINAL				: String
+
+Storage		: AUDITED					: String
+
+Storage		: ISCOMMONPARTY				: String
+
+Storage		: FORJOBCOSTING				: String
+
+Storage		: ISOPTIONAL			    : String
+
+Storage		: EFFECTIVEDATE				: String
+
+Storage		: USEFOREXCISE				: String
+
+Storage		: ISFORJOBWORKIN			: String
+
+Storage		: ALLOWCONSUMPTION			: String
+
+Storage		: USEFORINTEREST			: String
+
+Storage		: USEFORGAINLOSS			: String
+
+Storage		: USEFORGODOWNTRANSFER		: String
+
+Storage		: USEFORCOMPOUND			: String
+
+Storage		: USEFORSERVICETAX		    : String
+
+Storage		: ISREVERSECHARGEAPPLICABLE	: String
+
+Storage		: ISSYSTEM				   	: String
+
+Storage		: ISECOMMERCESUPPLY			: String
+
+Storage		: ISBOENOTAPPLICABLE		: String
+
+Storage		: ISGSTSECSEVENAPPLICABLE   : String
+
+Storage		: IGNOREEINVVALIDATION		: String
+
+Storage		:CMPGSTISOTHTERRITORYASSESSEE:String
+
+Storage		: PARTYGSTISOTHTERRITORYASSESSEE:String
+
+Storage		: IRNJSONEXPORTED			: String
+
+Storage		: IRNCANCELLED				: String
+
+Storage		: IGNOREGSTCONFLICTINMIG	: String
+
+Storage		: ISOPBALTRANSACTION		: String
+
+[Function : ERP]
+	
+50:Msg Box	: "Test"	: "Hello"
+
+100:Walk Collection	: ReadRecipit
+
+120:Walk Collection	: VOUCHER
+
+130:Msg Box	: "Test"					: "Hello"
+
+140:Msg Box	: "DATE"					: $DATE
+
+150:Msg Box	: "VCHSTATUSDATE" 			: $VCHSTATUSDATE
+
+160:Msg Box	: "GUID"					: $GUID
+
+170:Walk Collection	: GSTREGISTRATION
+
+180:Msg Box	: "_TAXTYPE" 				: $_TAXTYPE 	
+
+190:Msg Box	: "_TAXREGISTRATION" 		: $_TAXREGISTRATION
+
+200:Msg Box	: "__text"					: $__text	
+
+Variable	: Var_CMPGSTIN				: String
+
+210: Set	: Var_CMPGSTIN				: $$LocaleString:$CMPGSTIN
+		
+220:Msg Box	: "CMPGSTIN"				: ##Var_CMPGSTIN
+
+Variable	: Var_VOUCHERTYPENAME		: String
+
+230:Set		: Var_VOUCHERTYPENAME		: $$LocaleString:$VOUCHERTYPENAME
+
+240:Msg Box	: "VOUCHERTYPENAME"			: ##Var_VOUCHERTYPENAME
+
+Variable	: Var_PARTYLEDGERNAME		: String
+
+250:Set		: Var_PARTYLEDGERNAME		: $$LocaleString:$PARTYLEDGERNAME
+
+260:Msg Box	: "PARTYLEDGERNAME"			: ##Var_PARTYLEDGERNAME
+
+Variable	: Var_VOUCHERNUMBER			: String
+
+270:Set		: Var_VOUCHERNUMBER			: $$LocaleString:$VOUCHERNUMBER	
+
+280:Msg Box	: "VOUCHERNUMBER	"		: ##Var_VOUCHERNUMBER
+
+Variable	: Var_CMPGSTREGISTRATIONTYPE : String
+
+290:Set		: Var_CMPGSTREGISTRATIONTYPE : $$LocaleString:$CMPGSTREGISTRATIONTYPE
+
+300:Msg Box	: "CMPGSTREGISTRATIONTYPE"	 : ##Var_CMPGSTREGISTRATIONTYPE
+
+Variable	: Var_CMPGSTSTATE				 : String
+
+310: Set	: Var_CMPGSTSTATE				 : $$LocaleString:$CMPGSTSTATE
+
+320:Msg Box	: "CMPGSTSTATE"					 : ##Var_CMPGSTSTATE
+
+Variable	: Var_NUMBERINGSTYLE			 : String
+
+330:Set		: Var_NUMBERINGSTYLE			 : $$LocaleString:$NUMBERINGSTYLE	
+
+340:Msg Box	: "NUMBERINGSTYLE"				 : ##Var_NUMBERINGSTYLE		
+
+Variable	: Var_CSTFORMISSUETYPE			 : String
+
+350:Set		: Var_CSTFORMISSUETYPE			 : $$LocaleString:$CSTFORMISSUETYPE
+
+360:Msg Box	: "CSTFORMISSUETYPE"			 : ##Var_CSTFORMISSUETYPE
+
+Variable	: Var_CSTFORMRECVTYPE			 : String
+
+370:Set		: Var_CSTFORMRECVTYPE			 : $$LocaleString:$CSTFORMRECVTYPE
+
+380:Msg Box	: "CSTFORMRECVTYPE"				 : ##Var_CSTFORMRECVTYPE
+
+Variable	: Var_FBTPAYMENTTYPE			 : String
+
+390:Set		: Var_FBTPAYMENTTYPE			 : $$LocaleString:$FBTPAYMENTTYPE
+
+400:Msg Box	: "FBTPAYMENTTYPE"				 : ##Var_FBTPAYMENTTYPE
+
+Variable	: Var_PERSISTEDVIEW				 : String
+
+410:Set		: Var_PERSISTEDVIEW				 : $$LocaleString:$PERSISTEDVIEW
+
+420:Msg Box	: "PERSISTEDVIEW"				 : ##Var_PERSISTEDVIEW
+
+Variable	: Var_VCHSTATUSTAXADJUSTMENT	 : String
+
+430:Set		: Var_VCHSTATUSTAXADJUSTMENT	 : $$LocaleString:$VCHSTATUSTAXADJUSTMENT
+
+440:Msg Box	: "VCHSTATUSTAXADJUSTMENT"		 : ##Var_VCHSTATUSTAXADJUSTMENT
+
+Variable	: Var_VCHSTATUSVOUCHERTYPE		 : String
+
+450:Set		: Var_VCHSTATUSVOUCHERTYPE		 : $$LocaleString:$VCHSTATUSVOUCHERTYPE
+
+460:Msg Box	: "VCHSTATUSVOUCHERTYPE"		 : ##Var_VCHSTATUSVOUCHERTYPE
+
+Variable	: Var_VCHSTATUSTAXUNIT			 : String
+
+470:Set		: Var_VCHSTATUSTAXUNIT			 : $$LocaleString:$VCHSTATUSTAXUNIT
+
+480:Msg Box	: "VCHSTATUSTAXUNIT"			 : ##Var_VCHSTATUSTAXUNIT
+
+Variable	: Var_VCHGSTCLASS				 : String
+
+490:Set		: Var_VCHGSTCLASS				 : $$LocaleString:$VCHGSTCLASS
+
+500:Msg Box	: "VCHGSTCLASS"					 : ##Var_VCHGSTCLASS
+
+Variable	: Var_DIFFACTUALQTY				 : String
+
+510:Set		: Var_DIFFACTUALQTY				 : $$LocaleString:$DIFFACTUALQTY
+
+520:Msg Box	: "DIFFACTUALQTY"				 : ##Var_DIFFACTUALQTY
+
+Variable	: Var_ISMSTFROMSYNC				 : String
+
+530:Set		: Var_ISMSTFROMSYNC				 : $$LocaleString:$ISMSTFROMSYNC
+
+540:Msg Box	: "ISMSTFROMSYNC"			 	 : ##Var_ISMSTFROMSYNC
+
+Variable	: Var_ISDELETED					 : String
+
+550:Set		: Var_ISDELETED					 : $$LocaleString:$ISDELETED
+
+560:Msg Box	: "ISDELETED"					 : ##Var_ISDELETED	
+
+Variable	: Var_ISSECURITYONWHENENTERED	 : String
+
+570:Set		: Var_ISSECURITYONWHENENTERED	 : $$LocaleString:$ISSECURITYONWHENENTERED
+
+580:Msg Box	: "ISSECURITYONWHENENTERED"		 :	##Var_ISSECURITYONWHENENTERED	
+
+Variable	: Var_ASORIGINAL				 : String
+
+590:Set		: Var_ASORIGINAL				 : $$LocaleString:$ASORIGINAL
+
+600:Msg Box	: "ASORIGINAL"					 : ##Var_ASORIGINAL		
+
+Variable	: Var_AUDITED					 : String
+
+610:Set		: Var_AUDITED					 : $$LocaleString:$AUDITED	
+
+Variable	: Var_ISCOMMONPARTY				 : String
+
+620:Set		: Var_ISCOMMONPARTY			     : $$LocaleString:$ISCOMMONPARTY	
+
+630:Msg Box	: 	"ISCOMMONPARTY"				 : 	##Var_ISCOMMONPARTY		
+
+Variable	: Var_FORJOBCOSTING					 : String
+
+640:Set		: Var_FORJOBCOSTING				 : $$LocaleString:$FORJOBCOSTING																																																																																																																																																																						
+
+650:Msg Box	: "FORJOBCOSTING"				 : ##Var_FORJOBCOSTING
+
+Variable	: Var_ISOPTIONAL				 : String
+
+660:Set		: Var_ISOPTIONAL				 : $$LocaleString:$ISOPTIONAL
+
+670:Msg Box	: "ISOPTIONAL"			         : ##Var_ISOPTIONAL
+
+Variable	: var_EFFECTIVEDATE				 : String
+
+680:Set		: var_EFFECTIVEDATE				 : $$LocaleString:$EFFECTIVEDATE
+
+690:Msg Box	: "EFFECTIVEDATE"				 : ##var_EFFECTIVEDATE	
+
+Variable	: Var_USEFOREXCISE				 : String
+
+700:Set		: Var_USEFOREXCISE				 : $$LocaleString:$USEFOREXCISE	
+
+710:Msg Box	: "USEFOREXCISE	"			     : ##Var_USEFOREXCISE
+
+Variable	: Var_ISFORJOBWORKIN			 : String
+
+720:Set		: Var_ISFORJOBWORKIN			 : $$LocaleString:$ISFORJOBWORKIN
+
+730:Msg Box	: "ISFORJOBWORKIN"				 :  ##Var_ISFORJOBWORKIN
+
+Variable	: Var_ALLOWCONSUMPTION			 : String
+
+740:Set		: Var_ALLOWCONSUMPTION	         : $$LocaleString:$ALLOWCONSUMPTION
+
+750:Msg Box	: "ALLOWCONSUMPTION"			 : ##Var_ALLOWCONSUMPTION
+
+Variable	: Var_USEFORINTEREST			 : String
+
+760:Set		: Var_USEFORINTEREST			 : $$LocaleString:$USEFORINTEREST
+
+770:Msg Box	: "USEFORINTEREST"				 : ##Var_USEFORINTEREST
+
+Variable	: Var_USEFORGAINLOSS			 : String
+
+780:Set		: Var_USEFORGAINLOSS			 : $$LocaleString:$USEFORGAINLOSS
+
+790:Msg Box	: "USEFORGAINLOSS"			     : ##Var_USEFORGAINLOSS
+
+Variable	: Var_USEFORGODOWNTRANSFER		 : String
+
+800:Set		: Var_USEFORGODOWNTRANSFER		 : $$LocaleString:$USEFORGODOWNTRANSFER
+
+810:Msg Box	: "USEFORGODOWNTRANSFER"		 : ##Var_USEFORGODOWNTRANSFER
+
+Variable	: Var_USEFORCOMPOUND			 : String
+
+820:Set		: Var_USEFORCOMPOUND	     	 : $$LocaleString:$USEFORCOMPOUND
+
+830:Msg Box	: "USEFORCOMPOUND"				 : ##Var_USEFORCOMPOUND
+
+Variable	: Var_USEFORSERVICETAX			 : String
+
+840:Set		: Var_USEFORSERVICETAX			 : $$LocaleString:$USEFORSERVICETAX	
+
+850:Msg Box	: "USEFORSERVICETAX	"		 	 : ##Var_USEFORSERVICETAX
+
+Variable	: Var_ISREVERSECHARGEAPPLICABLE	 : String
+
+860:set		: Var_ISREVERSECHARGEAPPLICABLE	 : $$LocaleString:$ISREVERSECHARGEAPPLICABLE
+
+870:Msg Box	: "ISREVERSECHARGEAPPLICABLE"	 : ##Var_ISREVERSECHARGEAPPLICABLE
+
+Variable	: Var_ISSYSTEM					 : String
+
+880:Set		: Var_ISSYSTEM					 : $$LocaleString:$ISSYSTEM
+
+890:Msg Box	: "ISSYSTEM" 					 : ##Var_ISSYSTEM
+
+Variable	: Var_ISECOMMERCESUPPLY			 : String
+
+900:Set		: Var_ISECOMMERCESUPPLY   		 : $$LocaleString:$ISECOMMERCESUPPLY
+
+910:Msg Box	: "ISECOMMERCESUPPLY"			 : ##Var_ISECOMMERCESUPPLY
+
+Variable	: Var_ISBOENOTAPPLICABLE		 : String
+
+920:Set		: Var_ISBOENOTAPPLICABLE		 : $$LocaleString:$ISBOENOTAPPLICABLE
+
+930:Msg Box	: "ISBOENOTAPPLICABLE"			 : ##Var_ISBOENOTAPPLICABLE
+
+Variable	: Var_ISGSTSECSEVENAPPLICABLE	 : String
+
+940:Set		: Var_ISGSTSECSEVENAPPLICABLE	 : $$LocaleString:$ISGSTSECSEVENAPPLICABLE
+
+950:Msg Box	: "ISGSTSECSEVENAPPLICABLE"		 : ##Var_ISGSTSECSEVENAPPLICABLE
+
+Variable	: Var_IGNOREEINVVALIDATION		 : String
+
+960:Set		: Var_IGNOREEINVVALIDATION		 : $$LocaleString:$IGNOREEINVVALIDATION
+
+970:Msg Box	: "IGNOREEINVVALIDATION"		 : ##Var_IGNOREEINVVALIDATION
+
+Variable	: Var_CMPGSTISOTHTERRITORYASSESSEE : String
+
+980:Set		: Var_CMPGSTISOTHTERRITORYASSESSEE : $$LocaleString:$CMPGSTISOTHTERRITORYASSESSEE
+
+990:Msg Box	: "CMPGSTISOTHTERRITORYASSESSEE"   : ##Var_CMPGSTISOTHTERRITORYASSESSEE
+
+Variable	: Var_PARTYGSTISOTHTERRITORYASSESSEE : String
+
+1000:set	: Var_PARTYGSTISOTHTERRITORYASSESSEE :$$LocaleString:$PARTYGSTISOTHTERRITORYASSESSEE
+
+1001:Msg Box: "PARTYGSTISOTHTERRITORYASSESSEE"   : ##Var_PARTYGSTISOTHTERRITORYASSESSEE
+
+Variable	: Var_IRNJSONEXPORTED			: String
+
+1002:Set	: Var_IRNJSONEXPORTED			: $$LocaleString:$IRNJSONEXPORTED
+
+1003:Msg Box: "IRNJSONEXPORTED"				: ##Var_IRNJSONEXPORTED
+
+Variable	: Var_IRNCANCELLED				: String
+
+1004:Set	: Var_IRNCANCELLED				: $$LocaleString:$IRNCANCELLED
+
+1005:Msg Box: "IRNCANCELLED"				: ##Var_IRNCANCELLED
+
+Variable	: Var_IGNOREGSTCONFLICTINMIG	: String
+
+1006:Set	: Var_IGNOREGSTCONFLICTINMIG	: $$LocaleString:$IGNOREGSTCONFLICTINMIG
+
+1007:Msg Box: "IGNOREGSTCONFLICTINMIG"		: ##Var_IGNOREGSTCONFLICTINMIG
+
+Variable	: Var_ISOPBALTRANSACTION		: String
+
+1008:Set	: Var_ISOPBALTRANSACTION		: $$LocaleString:$ISOPBALTRANSACTION
+
+1009:Msg Box: "ISOPBALTRANSACTION"			: ##Var_ISOPBALTRANSACTION
+
+2000:End Walk
+
+2001:End Walk
+
+2002:End Walk	
+
+
+
+	
